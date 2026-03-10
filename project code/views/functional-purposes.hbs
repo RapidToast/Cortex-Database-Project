@@ -1,0 +1,64 @@
+<h1>Functional Purposes</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Purpose</th>
+      <th>Description</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each functionalPurposes}}
+    <tr>
+      <td>{{this.ID}}</td>
+      <td>{{this.Purpose}}</td>
+      <td>{{this.Description}}</td>
+
+      <td>
+        <form method="POST" action="/functional-purposes/delete">
+          <input type="hidden" name="functionalPurposeID" value="{{this.ID}}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <form method="GET" action="/functional-purposes">
+          <input type="hidden" name="edit" value="{{this.ID}}">
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#if editFunctionalPurpose}}
+  <h2>Edit Purpose</h2>
+  <form class="cuForm" method="POST" action="/functional-purposes/update">
+    <input type="hidden" name="functionalPurposeID" value="{{editFunctionalPurpose.ID}}">
+
+    <label>Purpose Name:</label>
+    <input type="text" name="purposeName" value="{{editFunctionalPurpose.Purpose}}" required>
+
+    <label>Description:</label>
+    <input type="text" name="purposeDescription" value="{{editFunctionalPurpose.Description}}">
+
+    <button type="submit">Save Changes</button>
+    <a href="/functional-purposes" style="margin-left: 12px;">Cancel</a>
+  </form>
+{{else}}
+  <h2>Add Purpose</h2>
+  <form class="cuForm" method="POST" action="/functional-purposes/add">
+    <label>Purpose Name:</label>
+    <input type="text" name="purposeName" required>
+
+    <label>Description:</label>
+    <input type="text" name="purposeDescription">
+
+    <button type="submit">Add Purpose</button>
+  </form>
+{{/if}}

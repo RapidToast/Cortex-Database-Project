@@ -1,0 +1,120 @@
+<h1>Mutants</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Mutation Type</th>
+      <th>Ranking</th>
+      <th>Success %</th>
+      <th>Active</th>
+      <th>Created</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each mutants}}
+    <tr>
+      <td>{{this.ID}}</td>
+      <td>{{this.Name}}</td>
+      <td>{{this.Mutation}}</td>
+      <td>{{this.Rank}}</td>
+      <td>{{this.Success}}</td>
+      <td>{{#if (eq this.isActive 1)}}Yes{{else}}No{{/if}}</td>
+      <td>{{this.Created}}</td>
+
+      <td>
+        <form method="POST" action="/mutants/delete">
+          <input type="hidden" name="mutantID" value="{{this.ID}}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <form method="GET" action="/mutants">
+          <input type="hidden" name="edit" value="{{this.ID}}">
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#if editMutant}}
+  <h2>Edit Mutant</h2>
+  <form class="cuForm" method="POST" action="/mutants/update">
+    <input type="hidden" name="mutantID" value="{{editMutant.ID}}">
+
+    <label>Mutant Name:</label>
+    <input type="text" name="mutantName" value="{{editMutant.Name}}" required>
+
+    <label>Mutation Type:</label>
+    <select name="mutationTypeID" required>
+      {{#each mutationTypesList}}
+        <option value="{{this.ID}}" {{#if (eq this.ID ../editMutant.mutationTypeID)}}selected{{/if}}>
+          {{this.Name}}
+        </option>
+      {{/each}}
+    </select>
+
+    <label>Ranking:</label>
+    <select name="rankingID" required>
+      {{#each rankingsList}}
+        <option value="{{this.ID}}" {{#if (eq this.ID ../editMutant.rankingID)}}selected{{/if}}>
+          {{this.Name}}
+        </option>
+      {{/each}}
+    </select>
+
+    <label>Success %:</label>
+    <input type="number" name="mutationSuccess" min="0" max="100" step="0.01" value="{{editMutant.Success}}" required>
+
+    <label>Active:</label>
+    <select name="isActive" required>
+      <option value="1" {{#if (eq editMutant.isActive 1)}}selected{{/if}}>Yes</option>
+      <option value="0" {{#if (eq editMutant.isActive 0)}}selected{{/if}}>No</option>
+    </select>
+
+    <label>Created Date:</label>
+    <input type="date" name="createdDate" value="{{editMutant.Created}}" required>
+
+    <button type="submit">Save Changes</button>
+    <a href="/mutants" style="margin-left: 12px;">Cancel</a>
+  </form>
+{{else}}
+  <h2>Add Mutant</h2>
+  <form class="cuForm" method="POST" action="/mutants/add">
+    <label>Mutant Name:</label>
+    <input type="text" name="mutantName" required>
+
+    <label>Mutation Type:</label>
+    <select name="mutationTypeID" required>
+      <option value="" disabled selected>Select a Mutation Type</option>
+      {{#each mutationTypesList}} <option value="{{this.ID}}">{{this.Name}}</option> {{/each}}
+    </select>
+
+    <label>Ranking:</label>
+    <select name="rankingID" required>
+      <option value="" disabled selected>Select a Ranking</option>
+      {{#each rankingsList}} <option value="{{this.ID}}">{{this.Name}}</option> {{/each}}
+    </select>
+
+    <label>Success %:</label>
+    <input type="number" name="mutationSuccess" min="0" max="100" step="0.01" required>
+
+    <label>Active:</label>
+    <select name="isActive" required>
+      <option value="1">Yes</option>
+      <option value="0">No</option>
+    </select>
+
+    <label>Created Date:</label>
+    <input type="date" name="createdDate" required>
+
+    <button type="submit">Add Mutant</button>
+  </form>
+{{/if}}

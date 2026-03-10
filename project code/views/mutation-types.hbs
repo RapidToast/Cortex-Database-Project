@@ -1,0 +1,66 @@
+<h1>Mutation Types</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Method</th>
+      <th>Description</th>
+      <th></th>  {{!-- Delete button column --}}
+      <th></th>  {{!-- Update button column --}}
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each mutationTypes}}
+    <tr>
+      <td>{{this.ID}}</td>
+      <td>{{this.Method}}</td>
+      <td>{{this.Description}}</td>
+
+      <td>
+        <form method="POST" action="/mutation-types/delete">
+          <input type="hidden" name="mutationTypeID" value="{{this.ID}}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <form method="GET" action="/mutation-types">
+          <input type="hidden" name="edit" value="{{this.ID}}">
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#if editMutationType}}
+  <h2>Edit Mutation</h2>
+
+  <form class="cuForm" method="POST" action="/mutation-types/update">
+    <input type="hidden" name="mutationTypeID" value="{{editMutationType.ID}}">
+
+    <label>Mutation Name:</label>
+    <input type="text" name="typeName" value="{{editMutationType.Method}}" required>
+
+    <label>Description:</label>
+    <input type="text" name="typeDescription" value="{{editMutationType.Description}}">
+
+    <button type="submit">Save Changes</button>
+    <a href="/mutation-types" style="margin-left: 12px;">Cancel</a>
+  </form>
+{{else}}
+  <h2>Add Mutation</h2>
+
+  <form class="cuForm" method="POST" action="/mutation-types/add">
+    <label>Mutation Name:</label>
+    <input type="text" name="typeName" required>
+
+    <label>Description:</label>
+    <input type="text" name="typeDescription">
+
+    <button type="submit">Add Mutation</button>
+  </form>
+{{/if}}

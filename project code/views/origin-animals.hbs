@@ -1,0 +1,56 @@
+<h1>Origin Animals</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each originAnimals}}
+    <tr>
+      <td>{{this.ID}}</td>
+      <td>{{this.Name}}</td>
+
+      <td>
+        <form method="POST" action="/origin-animals/delete">
+          <input type="hidden" name="originAnimalID" value="{{this.ID}}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <form method="GET" action="/origin-animals">
+          <input type="hidden" name="edit" value="{{this.ID}}">
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#if editOriginAnimal}}
+  <h2>Edit Animal</h2>
+  <form class="cuForm" method="POST" action="/origin-animals/update">
+    <input type="hidden" name="originAnimalID" value="{{editOriginAnimal.ID}}">
+
+    <label>Animal Name:</label>
+    <input type="text" name="commonName" value="{{editOriginAnimal.Name}}" required>
+
+    <button type="submit">Save Changes</button>
+    <a href="/origin-animals" style="margin-left: 12px;">Cancel</a>
+  </form>
+{{else}}
+  <h2>Add Animal</h2>
+  <form class="cuForm" method="POST" action="/origin-animals/add">
+    <label>Animal Name:</label>
+    <input type="text" name="commonName" required>
+
+    <button type="submit">Add Animal</button>
+  </form>
+{{/if}}

@@ -1,0 +1,64 @@
+<h1>Rankings</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Rank</th>
+      <th>Priority</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each rankings}}
+    <tr>
+      <td>{{this.ID}}</td>
+      <td>{{this.Rank}}</td>
+      <td>{{this.Priority}}</td>
+
+      <td>
+        <form method="POST" action="/rankings/delete">
+          <input type="hidden" name="rankingID" value="{{this.ID}}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <form method="GET" action="/rankings">
+          <input type="hidden" name="edit" value="{{this.ID}}">
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#if editRanking}}
+  <h2>Edit Ranking</h2>
+  <form class="cuForm" method="POST" action="/rankings/update">
+    <input type="hidden" name="rankingID" value="{{editRanking.ID}}">
+
+    <label>Ranking Name:</label>
+    <input type="text" name="rankingName" value="{{editRanking.Rank}}" required>
+
+    <label>Priority:</label>
+    <input type="number" name="rankPriority" value="{{editRanking.Priority}}" required>
+
+    <button type="submit">Save Changes</button>
+    <a href="/rankings" style="margin-left: 12px;">Cancel</a>
+  </form>
+{{else}}
+  <h2>Add Ranking</h2>
+  <form class="cuForm" method="POST" action="/rankings/add">
+    <label>Ranking Name:</label>
+    <input type="text" name="rankingName" required>
+
+    <label>Priority:</label>
+    <input type="number" name="rankPriority" required>
+
+    <button type="submit">Add Ranking</button>
+  </form>
+{{/if}}

@@ -1,0 +1,82 @@
+<h1>Mutant Origins</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Mutant</th>
+      <th>Origin Animal</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each mutantOrigins}}
+    <tr>
+      <td>{{this.ID}}</td>
+      <td>{{this.Mutant}}</td>
+      <td>{{this.OriginAnimal}}</td>
+
+      <td>
+        <form method="POST" action="/mutant-origins/delete">
+          <input type="hidden" name="mutantOriginID" value="{{this.ID}}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <form method="GET" action="/mutant-origins">
+          <input type="hidden" name="edit" value="{{this.ID}}">
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#if editMutantOrigin}}
+  <h2>Edit Mutant Origin</h2>
+  <form class="cuForm" method="POST" action="/mutant-origins/update">
+    <input type="hidden" name="mutantOriginID" value="{{editMutantOrigin.ID}}">
+
+    <label>Mutant:</label>
+    <select name="mutantID" required>
+      {{#each mutantsList}}
+        <option value="{{this.ID}}" {{#if (eq this.ID ../editMutantOrigin.mutantID)}}selected{{/if}}>
+          {{this.Name}}
+        </option>
+      {{/each}}
+    </select>
+
+    <label>Origin Animal:</label>
+    <select name="originAnimalID" required>
+      {{#each originAnimalsList}}
+        <option value="{{this.ID}}" {{#if (eq this.ID ../editMutantOrigin.originAnimalID)}}selected{{/if}}>
+          {{this.Name}}
+        </option>
+      {{/each}}
+    </select>
+
+    <button type="submit">Save Changes</button>
+    <a href="/mutant-origins" style="margin-left: 12px;">Cancel</a>
+  </form>
+{{else}}
+  <h2>Add Mutant Origin</h2>
+  <form class="cuForm" method="POST" action="/mutant-origins/add">
+    <label>Mutant:</label>
+    <select name="mutantID" required>
+      <option value="" disabled selected>Select a Mutant</option>
+      {{#each mutantsList}} <option value="{{this.ID}}">{{this.Name}}</option> {{/each}}
+    </select>
+
+    <label>Origin Animal:</label>
+    <select name="originAnimalID" required>
+      <option value="" disabled selected>Select an Origin Animal</option>
+      {{#each originAnimalsList}} <option value="{{this.ID}}">{{this.Name}}</option> {{/each}}
+    </select>
+
+    <button type="submit">Add</button>
+  </form>
+{{/if}}

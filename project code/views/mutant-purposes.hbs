@@ -1,0 +1,82 @@
+<h1>Mutant Purposes</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Mutant</th>
+      <th>Purpose</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {{#each mutantPurposes}}
+    <tr>
+      <td>{{this.ID}}</td>
+      <td>{{this.Mutant}}</td>
+      <td>{{this.Purpose}}</td>
+
+      <td>
+        <form method="POST" action="/mutant-purposes/delete">
+          <input type="hidden" name="mutantPurposeID" value="{{this.ID}}">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+
+      <td>
+        <form method="GET" action="/mutant-purposes">
+          <input type="hidden" name="edit" value="{{this.ID}}">
+          <button type="submit">Update</button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#if editMutantPurpose}}
+  <h2>Edit Mutant Purpose</h2>
+  <form class="cuForm" method="POST" action="/mutant-purposes/update">
+    <input type="hidden" name="mutantPurposeID" value="{{editMutantPurpose.ID}}">
+
+    <label>Mutant:</label>
+    <select name="mutantID" required>
+      {{#each mutantsList}}
+        <option value="{{this.ID}}" {{#if (eq this.ID ../editMutantPurpose.mutantID)}}selected{{/if}}>
+          {{this.Name}}
+        </option>
+      {{/each}}
+    </select>
+
+    <label>Functional Purpose:</label>
+    <select name="functionalPurposeID" required>
+      {{#each functionalPurposesList}}
+        <option value="{{this.ID}}" {{#if (eq this.ID ../editMutantPurpose.functionalPurposeID)}}selected{{/if}}>
+          {{this.Name}}
+        </option>
+      {{/each}}
+    </select>
+
+    <button type="submit">Save Changes</button>
+    <a href="/mutant-purposes" style="margin-left: 12px;">Cancel</a>
+  </form>
+{{else}}
+  <h2>Add Mutant Purpose</h2>
+  <form class="cuForm" method="POST" action="/mutant-purposes/add">
+    <label>Mutant:</label>
+    <select name="mutantID" required>
+      <option value="" disabled selected>Select a Mutant</option>
+      {{#each mutantsList}} <option value="{{this.ID}}">{{this.Name}}</option> {{/each}}
+    </select>
+
+    <label>Functional Purpose:</label>
+    <select name="functionalPurposeID" required>
+      <option value="" disabled selected>Select a Purpose</option>
+      {{#each functionalPurposesList}} <option value="{{this.ID}}">{{this.Name}}</option> {{/each}}
+    </select>
+
+    <button type="submit">Add</button>
+  </form>
+{{/if}}
